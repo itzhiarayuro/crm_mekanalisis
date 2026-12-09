@@ -47,6 +47,27 @@ export async function sendCompletion(to: string, name: string, title: string, pu
   });
 }
 
+export async function sendNewProspectNotification(prospect: {
+  name: string;
+  businessName: string | null;
+  phone: string;
+  email: string | null;
+  selectedSolution: string;
+  businessNeed: string;
+  campaignSlug: string;
+}) {
+  const adminEmail = process.env.ADMIN_EMAIL?.trim();
+  if (!adminEmail || !process.env.SMTP_USER || !process.env.SMTP_APP_PASSWORD) return;
+  const adminUrl = `${APP_URL}/admin/prospectos`;
+  await transport().sendMail({
+    from: `Mekanálisis CRM <${from()}>`,
+    to: adminEmail,
+    subject: `Nuevo prospecto (${prospect.campaignSlug}): ${prospect.name}`,
+    text: `Nuevo registro desde /f/${prospect.campaignSlug}\n\nNombre: ${prospect.name}\nNegocio: ${prospect.businessName || "No indicado"}\nWhatsApp: ${prospect.phone}\nCorreo: ${prospect.email || "No indicado"}\nSolución: ${prospect.selectedSolution}\nNecesidad: ${prospect.businessNeed}\n\nVer en CRM: ${adminUrl}`,
+    html: `<p>Nuevo registro desde <strong>/f/${escapeHtml(prospect.campaignSlug)}</strong></p><ul><li><strong>Nombre:</strong> ${escapeHtml(prospect.name)}</li><li><strong>Negocio:</strong> ${escapeHtml(prospect.businessName || "No indicado")}</li><li><strong>WhatsApp:</strong> ${escapeHtml(prospect.phone)}</li><li><strong>Correo:</strong> ${escapeHtml(prospect.email || "No indicado")}</li><li><strong>Solución:</strong> ${escapeHtml(prospect.selectedSolution)}</li></ul><p><strong>Necesidad:</strong><br/>${escapeHtml(prospect.businessNeed)}</p><p><a href="${adminUrl}">Abrir módulo de Prospectos</a></p>`,
+  });
+}
+
 function escapeHtml(value: string): string {
   return value.replace(/[&<>'"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" })[char]!);
 }

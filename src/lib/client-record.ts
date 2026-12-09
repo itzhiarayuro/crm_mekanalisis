@@ -10,6 +10,7 @@ type ClientRow = {
   canal_origen: string | null;
   estado: string | null;
   notas: string | null;
+  valor_estimado?: number | null;
   created_at: string;
   updated_at: string;
 };
@@ -25,6 +26,7 @@ export function toClient(row: ClientRow): Client {
     source: row.canal_origen,
     status: row.estado,
     notes: row.notas,
+    estimated_value: Number(row.valor_estimado ?? 0),
     created_at: row.created_at,
     updated_at: row.updated_at,
   };
@@ -39,6 +41,7 @@ type ClientInput = {
   source?: string | null;
   status?: string | null;
   notes?: string | null;
+  estimatedValue?: number | null;
 };
 
 export function toClientInsert(input: ClientInput) {
@@ -51,11 +54,12 @@ export function toClientInsert(input: ClientInput) {
     canal_origen: emptyToNull(input.source),
     estado: emptyToNull(input.status) || "prospecto",
     notas: emptyToNull(input.notes),
+    valor_estimado: Number(input.estimatedValue ?? 0),
   };
 }
 
 export function toClientUpdate(input: ClientInput) {
-  const values: Record<string, string | null> = { nombre: input.name };
+  const values: Record<string, string | number | null> = { nombre: input.name };
   if (input.company !== undefined) values.empresa = emptyToNull(input.company);
   if (input.email !== undefined) values.email = emptyToNull(input.email);
   if (input.phone !== undefined) values.whatsapp = emptyToNull(input.phone);
@@ -63,6 +67,7 @@ export function toClientUpdate(input: ClientInput) {
   if (input.source !== undefined) values.canal_origen = emptyToNull(input.source);
   if (input.status !== undefined) values.estado = emptyToNull(input.status);
   if (input.notes !== undefined) values.notas = emptyToNull(input.notes);
+  if (input.estimatedValue !== undefined) values.valor_estimado = Number(input.estimatedValue ?? 0);
   return values;
 }
 

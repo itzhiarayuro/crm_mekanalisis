@@ -18,8 +18,73 @@ export interface Client {
   source: string | null;
   status: string | null;
   notes: string | null;
+  estimated_value: number;
   created_at: string;
   updated_at: string;
+}
+
+export interface CampaignOfferOption {
+  id: string;
+  label: string;
+  priceCop: number;
+  billingLabel: string;
+  description: string;
+}
+
+export interface CampaignLink {
+  id: string;
+  slug: string;
+  title: string;
+  subtitle: string | null;
+  description: string;
+  badge_text: string | null;
+  offer_options: CampaignOfferOption[];
+  privacy_version: string;
+  privacy_text: string;
+  is_active: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface Prospect {
+  id: string;
+  campaign_link_id: string | null;
+  campaign_slug: string;
+  name: string;
+  business_name: string | null;
+  phone: string;
+  email: string | null;
+  selected_solution: string;
+  estimated_cop: number;
+  business_need: string;
+  status: string;
+  converted_client_id: string | null;
+  privacy_accepted: boolean;
+  privacy_accepted_at: string | null;
+  privacy_ip: string | null;
+  privacy_version: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ClientReminder {
+  id: string;
+  client_id: string;
+  title: string;
+  due_at: string;
+  kind: string;
+  completed: boolean;
+  completed_at: string | null;
+  created_at: string;
+}
+
+export interface ClientActivity {
+  id: string;
+  client_id: string;
+  type: string;
+  description: string;
+  metadata: Record<string, unknown>;
+  created_at: string;
 }
 
 export interface Contract {
