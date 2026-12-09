@@ -20,4 +20,5 @@ export const clientInputSchema = z.object({
   source: z.string().trim().max(120).optional().nullable(),
   status: clientStatusSchema.optional().nullable(),
   notes: z.string().trim().max(2000).optional().nullable(),
+  estimatedValue: z.coerce.number().int().min(0).max(1_000_000_000).optional().nullable(),
 });
